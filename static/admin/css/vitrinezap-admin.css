@@ -1,0 +1,95 @@
+/* IDENTITÉ VISUELLE VITRINEZAP */
+
+/* Couleurs générales */
+:root {
+    --vz-red: #e50914;
+    --vz-dark: #171717;
+    --vz-white: #ffffff;
+}
+
+/* Barre supérieure */
+.main-header {
+    background: var(--vz-dark) !important;
+    border-bottom: 3px solid var(--vz-red) !important;
+}
+
+.main-header .nav-link {
+    color: white !important;
+}
+
+/* Menu latéral */
+.main-sidebar {
+    background: var(--vz-dark) !important;
+}
+
+.brand-link {
+    background: var(--vz-red) !important;
+    color: white !important;
+    border-bottom: none !important;
+}
+
+.nav-sidebar .nav-link {
+    color: #eeeeee !important;
+}
+
+.nav-sidebar .nav-link:hover,
+.nav-sidebar .nav-link.active {
+    background: var(--vz-red) !important;
+    color: white !important;
+}
+
+/* Fond principal */
+.content-wrapper {
+    background: #f5f5f5 !important;
+}
+
+/* Titres */
+.content-header h1 {
+    color: var(--vz-dark) !important;
+    font-weight: bold;
+}
+
+/* Boutons */
+.btn-primary,
+.btn-success {
+    background: var(--vz-red) !important;
+    border-color: var(--vz-red) !important;
+    color: white !important;
+}
+
+.btn-primary:hover,
+.btn-success:hover {
+    background: #b80710 !important;
+}
+
+/* En-têtes des tableaux et cartes */
+.card-header {
+    background: var(--vz-dark) !important;
+    color: white !important;
+}
+
+.table thead th {
+    background: var(--vz-dark);
+    color: white;
+}
+
+/* Liens */
+a {
+    color: var(--vz-red);
+}
+
+a:hover {
+    color: #b80710;
+}
+
+/* Pagination */
+.page-item.active .page-link {
+    background: var(--vz-red) !important;
+    border-color: var(--vz-red) !important;
+}
+
+/* Pied de page */
+.main-footer {
+    background: var(--vz-dark);
+    color: white;
+}

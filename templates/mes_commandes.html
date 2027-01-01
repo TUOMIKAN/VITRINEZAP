@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Mes commandes | VITRINEZAP{% endblock %}
+{% block content %}
+<section class="dashboard-heading">
+  <div><span class="section-kicker">HISTORIQUE</span><h1>Mes commandes</h1></div>
+</section>
+<div class="panel-card">
+  <div class="table-responsive">
+    <table class="table vz-table mb-0">
+      <thead><tr><th>N°</th><th>Date</th><th>Boutique</th><th>Total</th><th>Statut</th><th></th></tr></thead>
+      <tbody>
+      {% for c in commandes %}
+        <tr>
+          <td class="fw-bold">{{ c.pk }}</td>
+          <td>{{ c.date|date:"d/m/Y H:i" }}</td>
+          <td>{{ c.boutique }}</td>
+          <td>{{ c.total|floatformat:0 }} F</td>
+          <td><span class="badge {% if c.statut == 'livree' %}bg-success{% elif c.statut == 'annulee' %}bg-danger{% else %}bg-warning text-dark{% endif %}">{{ c.get_statut_display }}</span></td>
+          <td class="table-actions">
+            <a href="{% url 'commande_detail' c.pk %}">Détails</a>
+            <a href="{{ c.lien_whatsapp_boutique }}" target="_blank" rel="noopener">WhatsApp</a>
+          </td>
+        </tr>
+      {% empty %}
+        <tr><td colspan="6" class="text-center py-5 muted">Vous n'avez pas encore passé de commande.</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

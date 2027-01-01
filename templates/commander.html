@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Finaliser ma commande | VITRINEZAP{% endblock %}
+{% block content %}
+<section class="dashboard-heading">
+  <div><span class="section-kicker">DERNIÈRE ÉTAPE</span><h1>Finaliser ma commande</h1></div>
+</section>
+<div class="row g-4">
+  <div class="col-lg-7">
+    <div class="panel-card p-4">
+      <h2 class="h5 fw-bold mb-3">Livraison</h2>
+      <form method="post">
+        {% csrf_token %}
+        {% for field in form %}
+          <div class="mb-3">
+            <label class="fw-semibold mb-1" for="{{ field.id_for_label }}">{{ field.label }}</label>
+            {{ field }}
+            {% for error in field.errors %}<div class="text-danger small">{{ error }}</div>{% endfor %}
+          </div>
+        {% endfor %}
+        <button type="submit" class="btn btn-red w-100">Confirmer la commande</button>
+      </form>
+    </div>
+  </div>
+  <div class="col-lg-5">
+    <div class="panel-card p-4">
+      <h2 class="h5 fw-bold mb-3">Récapitulatif</h2>
+      {% for l in lignes %}
+        <div class="d-flex justify-content-between mb-2">
+          <span>{{ l.quantite }} × {{ l.produit.nom }}{% if l.option %} ({{ l.option }}){% endif %}<br>
+            <small class="text-muted">{{ l.produit.boutique }}</small></span>
+          <strong>{{ l.sous_total|floatformat:0 }} F</strong>
+        </div>
+      {% endfor %}
+      <hr>
+      <div class="d-flex justify-content-between"><strong>Total</strong><strong class="text-danger">{{ total|floatformat:0 }} F</strong></div>
+      {% if nb_boutiques > 1 %}
+        <p class="small text-muted mt-3 mb-0">Votre panier contient des produits de {{ nb_boutiques }} boutiques : une commande distincte sera envoyée à chaque vendeur.</p>
+      {% endif %}
+      <p class="small text-muted mt-2 mb-0">Le vendeur vous contactera pour confirmer la commande.</p>
+    </div>
+  </div>
+</div>
+{% endblock %}

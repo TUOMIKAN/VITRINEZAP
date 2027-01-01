@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% block title %}Espace vendeur | VITRINEZAP{% endblock %}
+{% block content %}
+<section class="dashboard-heading">
+  <div>
+    <span class="section-kicker">VOTRE ACTIVITÉ</span>
+    <h1>Espace vendeur</h1>
+    <p>Retrouvez vos produits et gérez votre vitrine.</p>
+  </div>
+  <div class="d-flex gap-2 flex-wrap">
+    <a class="btn btn-outline-dark" href="{% url 'boutique_new' %}">＋ Créer une boutique</a>
+    {% if boutiques %}
+      <a class="btn btn-red" href="{% url 'produit_new' %}">＋ Ajouter un produit</a>
+    {% endif %}
+  </div>
+</section>
+
+<div class="row g-3 dashboard-stats">
+  <div class="col-6 col-lg-4"><div class="stat-card"><span>Produits</span><strong>{{ produits|length }}</strong><small>Dans votre catalogue</small></div></div>
+  <div class="col-6 col-lg-4"><div class="stat-card"><span>Boutiques</span><strong>{{ boutiques|length }}</strong><small>Vos vitrines</small></div></div>
+  <div class="col-12 col-lg-4"><div class="stat-card stat-highlight"><span>VITRINEZAP</span><strong>En ligne</strong><small>Votre espace de vente</small></div></div>
+</div>
+
+<div class="panel-card mt-4">
+  <div class="panel-heading">
+    <div><span class="section-kicker">VITRINES</span><h2>Vos boutiques</h2></div>
+  </div>
+  <div class="table-responsive">
+    <table class="table vz-table mb-0">
+      <thead><tr><th>Boutique</th><th>WhatsApp</th><th>Actions</th></tr></thead>
+      <tbody>
+      {% for b in boutiques %}
+        <tr>
+          <td class="fw-bold">{{ b.nom }}</td>
+          <td>{{ b.whatsapp }}</td>
+          <td class="table-actions">
+            <a class="btn btn-outline-dark" href="{% url 'commandes_vendeur' %}">Commandes reçues</a>
+            <a href="{% url 'vitrine' b.slug %}">Voir</a>
+            <a href="{% url 'qr' b.slug %}" target="_blank">QR</a>
+            <a href="{% url 'boutique_edit' b.pk %}">Modifier</a>
+          </td>
+        </tr>
+      {% empty %}
+        <tr><td colspan="3" class="text-center py-5 muted">Vous n'avez pas encore de boutique. Cliquez sur « Créer une boutique » pour commencer.</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="panel-card mt-4">
+  <div class="panel-heading">
+    <div><span class="section-kicker">CATALOGUE</span><h2>Vos produits</h2></div>
+    {% if boutiques %}<a href="{% url 'produit_new' %}" class="text-red fw-bold">Ajouter +</a>{% endif %}
+  </div>
+  <div class="table-responsive">
+    <table class="table vz-table mb-0">
+      <thead><tr><th>Produit</th><th>Boutique</th><th>Prix</th><th>Disponibilité</th><th>Actions</th></tr></thead>
+      <tbody>
+      {% for p in produits %}
+        <tr>
+          <td class="fw-bold">{{ p.nom }}</td>
+          <td>{{ p.boutique }}</td>
+          <td>{{ p.prix|floatformat:0 }} F</td>
+          <td>{% if p.disponible %}<span class="status status-live">Disponible</span>{% else %}<span class="status status-off">Épuisé</span>{% endif %}</td>
+          <td class="table-actions">
+            <a href="{% url 'produit_edit' p.id %}">Modifier</a>
+            <a href="{% url 'toggle' p.id %}">Changer l'état</a>
+          </td>
+        </tr>
+      {% empty %}
+        <tr><td colspan="5" class="text-center py-5 muted">Aucun produit pour le moment.</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}
