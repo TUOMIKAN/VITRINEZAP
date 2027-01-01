@@ -287,15 +287,31 @@ L'équipe VITRINEZAP
         [user.email],
         fail_silently=False,
     )
+    return lien
 
 
 def _inscription(request, role, titre):
+    if role == "vendeur" and request.user.is_authenticated:
+        profil = getattr(request.user, "profil", None)
+        if profil and profil.role == "vendeur":
+            return redirect("vendeur")
+        return redirect("devenir_vendeur")
+
     form = InscriptionForm(request.POST or None, role=role)
     if request.method == "POST" and form.is_valid():
         user = form.save()
-        envoyer_confirmation(request, user)
-        return render(request, "verification_attente.html", {"email": user.email})
-    return render(request, "inscription.html", {"form": form, "titre": titre})
+        lien = None
+        try:
+            lien = envoyer_confirmation(request, user)
+        except Exception:
+            logger.exception("Échec d'envoi de l'e-mail de confirmation pour %s", user.email)
+        return render(request, "verification_attente.html", {
+            "email": user.email,
+            "activation_lien": lien if settings.DEBUG else None,
+        })
+    return render(request, "inscription.html", {
+        "form": form, "titre": titre, "role": role,
+    })
 
 
 def inscription_client(request):
@@ -304,6 +320,20 @@ def inscription_client(request):
 
 def inscription_vendeur(request):
     return _inscription(request, "vendeur", "Créer un compte vendeur")
+
+
+@login_required
+def devenir_vendeur(request):
+    profil = request.user.profil
+    if request.method == "POST" or profil.role == "vendeur":
+        profil.role = "vendeur"
+        profil.save(update_fields=["role"])
+        messages.success(
+            request,
+            "Votre compte vendeur est activé. Créez maintenant votre boutique.",
+        )
+        return redirect("boutique_new")
+    return render(request, "devenir_vendeur.html")
 
 
 def activer_compte(request, uidb64, token):

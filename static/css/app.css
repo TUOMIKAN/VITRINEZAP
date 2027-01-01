@@ -41,6 +41,8 @@ h1,h2,h3,h4,h5,.vz-brand-name{font-family:"Manrope","DM Sans",sans-serif}
 
 /* top actions */
 .vz-top-actions{display:flex;align-items:center;gap:10px;margin-left:auto;flex-shrink:0}
+.vz-seller-btn{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;border:1.5px solid #f2c8cd;background:#fff6f7;color:var(--red);font-weight:800;font-size:.84rem;text-decoration:none;white-space:nowrap;transition:.2s}
+.vz-seller-btn:hover{background:var(--red);color:#fff;border-color:var(--red)}
 .vz-action-btn{background:transparent;border:0;padding:0;display:flex;align-items:center;gap:8px;color:var(--ink);cursor:pointer}
 .vz-city-btn{padding:6px 10px;border-radius:12px}
 .vz-city-btn:hover{background:#faf5f5}

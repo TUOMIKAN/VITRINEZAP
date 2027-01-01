@@ -4,7 +4,7 @@
 
 {% block content %}
 <div class="container text-center py-5">
-    <div class="mx-auto p-5 bg-white shadow rounded-4" style="max-width:600px;">
+    <div class="mx-auto p-5 bg-white shadow rounded-4" style="max-width:620px;">
         <div style="font-size:65px;">📩</div>
 
         <h2 class="fw-bold mt-3">Vérifiez votre adresse e-mail</h2>
@@ -19,6 +19,16 @@
         <p class="text-muted">
             Consultez votre message de confirmation pour activer votre compte.
         </p>
+
+        {% if activation_lien %}
+        <div class="alert alert-warning mt-3 text-start small">
+            <strong>Mode développement :</strong> l'envoi d'e-mail SMTP n'est pas configuré.
+            Le lien de confirmation est affiché dans le terminal et ci-dessous pour activer votre compte immédiatement.
+            <div class="mt-2">
+                <a href="{{ activation_lien }}" class="btn btn-danger btn-sm">Activer mon compte maintenant →</a>
+            </div>
+        </div>
+        {% endif %}
 
         <a href="{% url 'home' %}" class="btn btn-danger px-4 mt-3">
             Retour à l'accueil

@@ -74,12 +74,17 @@
         <a href="{% url 'password_reset' %}" class="text-danger">Mot de passe oublié ?</a>
     </p>
 
-    <p class="text-center mt-4">
+    <p class="text-center mt-4 mb-2">
         Pas encore de compte ?
-        <a href="{% url 'inscription_client' %}" class="text-danger">
-            S'inscrire
-        </a>
     </p>
+    <div class="d-flex flex-column flex-sm-row gap-2 justify-content-center mb-3">
+        <a href="{% url 'inscription_client' %}" class="btn btn-outline-danger rounded-pill fw-bold">
+            Créer un compte client
+        </a>
+        <a href="{% url 'inscription_vendeur' %}" class="btn btn-danger rounded-pill fw-bold">
+            Créer un compte vendeur
+        </a>
+    </div>
 
 </div>
 

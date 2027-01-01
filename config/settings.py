@@ -45,7 +45,7 @@ TEMPLATES = [{
 }]
 WSGI_APPLICATION = "config.wsgi.application"
 DATABASES = {"default": dj_database_url.config(
-    default=os.getenv("DATABASE_URL", "postgresql://vitrineuser:Vitrine2.0@localhost:5432/vitrinezap"),
+    default=os.getenv("DATABASE_URL", "postgresql://vitrin_euser:vitrinezap1@localhost:5432/vitrinezap"),
     conn_max_age=600, ssl_require=False
 )}
 AUTH_PASSWORD_VALIDATORS = []

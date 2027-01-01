@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Devenir vendeur | VITRINEZAP{% endblock %}
+{% block content %}
+<section class="vz-page">
+  <div class="container">
+    <div class="form-panel">
+      <p class="section-kicker"><i class="fa-solid fa-store me-2"></i>ESPACE VENDEUR</p>
+      <h1>Devenir vendeur sur VITRINEZAP</h1>
+      <p class="form-intro mb-4">Passez de client à vendeur en un clic avec votre compte actuel. Vous pourrez ensuite créer votre boutique et ajouter vos produits.</p>
+
+      <div class="row g-3 mb-4">
+        <div class="col-md-4">
+          <div class="stat-card text-center">
+            <strong style="font-size:1.4rem"><i class="fa-solid fa-shop text-danger"></i></strong>
+            <small>Votre propre boutique</small>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="stat-card text-center">
+            <strong style="font-size:1.4rem"><i class="fa-solid fa-box text-danger"></i></strong>
+            <small>Gestion des produits</small>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="stat-card text-center">
+            <strong style="font-size:1.4rem"><i class="fa-brands fa-whatsapp text-danger"></i></strong>
+            <small>Commandes sur WhatsApp</small>
+          </div>
+        </div>
+      </div>
+
+      <form method="post">
+        {% csrf_token %}
+        <button type="submit" class="vz-btn-primary w-100">
+          <i class="fa-solid fa-store"></i> Activer mon compte vendeur
+        </button>
+      </form>
+      <p class="text-center text-muted small mt-3 mb-0">
+        Vous aurez toujours accès à vos commandes et favoris client.
+      </p>
+    </div>
+  </div>
+</section>
+{% endblock %}

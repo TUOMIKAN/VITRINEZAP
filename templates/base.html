@@ -41,6 +41,16 @@
       </form>
 
       <div class="vz-top-actions">
+        {% if user.is_authenticated %}
+          {% if user.profil.role == "vendeur" or user.is_staff %}
+          <a class="vz-seller-btn d-none d-lg-inline-flex" href="{% url 'vendeur' %}"><i class="fa-solid fa-store"></i> Espace vendeur</a>
+          {% else %}
+          <a class="vz-seller-btn d-none d-lg-inline-flex" href="{% url 'devenir_vendeur' %}"><i class="fa-solid fa-store"></i> Devenir vendeur</a>
+          {% endif %}
+        {% else %}
+        <a class="vz-seller-btn d-none d-lg-inline-flex" href="{% url 'inscription_vendeur' %}"><i class="fa-solid fa-store"></i> Devenir vendeur</a>
+        {% endif %}
+
         <div class="dropdown vz-city">
           <button class="vz-action-btn vz-city-btn" data-bs-toggle="dropdown" aria-expanded="false">
             <i class="fa-solid fa-location-dot"></i>
@@ -78,6 +88,8 @@
             <li><a class="dropdown-item" href="{% url 'favoris' %}">Mes favoris</a></li>
             {% if user.profil.role == "vendeur" or user.is_staff %}
             <li><a class="dropdown-item" href="{% url 'vendeur' %}">Espace vendeur</a></li>
+            {% else %}
+            <li><a class="dropdown-item text-danger fw-bold" href="{% url 'devenir_vendeur' %}">Devenir vendeur</a></li>
             {% endif %}
             {% if user.is_staff %}<li><a class="dropdown-item" href="/admin/">Administration</a></li>{% endif %}
             <li><hr class="dropdown-divider"></li>
@@ -150,7 +162,11 @@
       {% if user.is_authenticated %}
       <a class="list-group-item list-group-item-action" href="{% url 'mes_commandes' %}"><i class="fa-solid fa-box me-2 text-danger"></i>Mes commandes</a>
       <a class="list-group-item list-group-item-action" href="{% url 'mon_profil' %}"><i class="fa-regular fa-user me-2 text-danger"></i>Mon profil</a>
-      {% if user.profil.role == "vendeur" or user.is_staff %}<a class="list-group-item list-group-item-action" href="{% url 'vendeur' %}"><i class="fa-solid fa-shop me-2 text-danger"></i>Espace vendeur</a>{% endif %}
+      {% if user.profil.role == "vendeur" or user.is_staff %}
+      <a class="list-group-item list-group-item-action" href="{% url 'vendeur' %}"><i class="fa-solid fa-shop me-2 text-danger"></i>Espace vendeur</a>
+      {% else %}
+      <a class="list-group-item list-group-item-action fw-bold text-danger" href="{% url 'devenir_vendeur' %}"><i class="fa-solid fa-shop me-2 text-danger"></i>Devenir vendeur</a>
+      {% endif %}
       <form method="post" action="{% url 'deconnexion' %}">{% csrf_token %}<button type="submit" class="list-group-item list-group-item-action text-danger"><i class="fa-solid fa-right-from-bracket me-2"></i>Déconnexion</button></form>
       {% else %}
       <a class="list-group-item list-group-item-action" href="{% url 'connexion' %}"><i class="fa-solid fa-right-to-bracket me-2 text-danger"></i>Connexion</a>

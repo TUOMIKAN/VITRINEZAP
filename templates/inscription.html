@@ -47,6 +47,15 @@
             <p class="text-muted">{{ titre }}</p>
         </div>
 
+        <div class="d-flex gap-2 p-1 mb-4 rounded-3" style="background:#f6f6f6;">
+            <a href="{% url 'inscription_client' %}" class="w-50 text-center py-2 px-3 rounded-3 text-decoration-none fw-bold {% if role != 'vendeur' %}bg-white text-danger shadow-sm{% else %}text-secondary{% endif %}">
+                <i class="fa-solid fa-user me-1"></i> Compte client
+            </a>
+            <a href="{% url 'inscription_vendeur' %}" class="w-50 text-center py-2 px-3 rounded-3 text-decoration-none fw-bold {% if role == 'vendeur' %}bg-white text-danger shadow-sm{% else %}text-secondary{% endif %}">
+                <i class="fa-solid fa-store me-1"></i> Compte vendeur
+            </a>
+        </div>
+
         <form method="post">
             {% csrf_token %}
 
@@ -78,6 +87,9 @@
 
         <p class="text-center text-muted mt-4 mb-0">
             En créant votre compte, vous acceptez les conditions d'utilisation de VITRINEZAP.
+        </p>
+        <p class="text-center mt-3 mb-0">
+            <a href="{% url 'connexion' %}" class="text-danger fw-bold text-decoration-none">Déjà inscrit ? Se connecter</a>
         </p>
     </div>
 </div>

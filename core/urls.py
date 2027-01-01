@@ -23,6 +23,7 @@ urlpatterns = [
     # Inscription
     path("inscription/client/", views.inscription_client, name="inscription_client"),
     path("inscription/vendeur/", views.inscription_vendeur, name="inscription_vendeur"),
+    path("devenir-vendeur/", views.devenir_vendeur, name="devenir_vendeur"),
 
     # Validation de l'adresse e-mail
     path(
