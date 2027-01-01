@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+{% block title %}{{ b.nom }} | VITRINEZAP{% endblock %}
+{% block content %}
+<section class="vz-page">
+  <div class="container">
+    <div class="vz-store-hero">
+      <div class="vz-store-brand">
+        {% if b.logo %}<img src="{{ b.logo.url }}" alt="{{ b.nom }}" class="vz-store-logo">{% else %}<div class="vz-store-logo vz-store-initial">{{ b.nom|first|upper }}</div>{% endif %}
+        <div>
+          <p class="vz-kicker-red"><i class="fa-solid fa-circle-check"></i> BOUTIQUE PARTENAIRE</p>
+          <h1>{{ b.nom }}</h1>
+          <p class="vz-muted"><i class="fa-solid fa-location-dot"></i> {{ b.adresse }}</p>
+        </div>
+      </div>
+      {% if not is_mock %}
+      <a class="vz-btn-outline-sm" href="https://wa.me/{{ b.whatsapp }}" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> Contacter</a>
+      {% endif %}
+    </div>
+
+    <form class="vz-filter-bar" method="get">
+      <div class="vz-filter-search">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input class="form-control" name="q" value="{{ q }}" placeholder="Rechercher un produit...">
+      </div>
+      <div class="vz-filter-select">
+        <select class="form-select" name="categorie">
+          <option value="">Toutes les catégories</option>
+          {% for c in categories %}
+            <option value="{{ c.id }}" {% if cat == c.id|stringformat:"s" or cat == c.nom %}selected{% endif %}>{{ c.nom }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <button class="vz-btn-primary vz-btn-filter" type="submit">Filtrer</button>
+    </form>
+
+    <div class="row g-3 g-lg-4 mt-1">
+      {% if is_mock %}
+        {% for p in produits_mock %}
+        <div class="col-6 col-lg-3">
+          <article class="vz-product-card">
+            <div class="vz-product-media">
+              <a href="{% url 'produit_detail_mock' p.id %}"><img src="{{ p.image }}" alt="{{ p.nom }}" loading="lazy"></a>
+              {% if p.badge %}<span class="vz-pill {% if 'Promo' in p.badge %}vz-pill-promo{% elif 'Nouveau' in p.badge %}vz-pill-new{% else %}vz-pill-hot{% endif %}">{{ p.badge }}</span>{% endif %}
+              <form method="post" action="{% url 'favoris_toggle' %}" class="vz-fav-form">
+                {% csrf_token %}
+                <input type="hidden" name="pid" value="{{ p.id }}">
+                <input type="hidden" name="next" value="{{ request.get_full_path }}">
+                <button type="submit" class="vz-fav-btn {% if p.id in favoris_ids %}is-active{% endif %}" aria-label="Favori"><i class="{% if p.id in favoris_ids %}fa-solid{% else %}fa-regular{% endif %} fa-heart"></i></button>
+              </form>
+            </div>
+            <div class="vz-product-body">
+              <p class="vz-product-shop"><i class="fa-solid fa-store"></i> {{ p.boutique }}</p>
+              <h3 class="vz-product-name"><a href="{% url 'produit_detail_mock' p.id %}">{{ p.nom }}</a></h3>
+              <div class="vz-price-row"><span class="vz-price">{{ p.prix }} FCFA</span>{% if p.ancien_prix %}<span class="vz-price-old">{{ p.ancien_prix }} FCFA</span>{% endif %}</div>
+              <form method="post" action="{% url 'panier_ajouter_mock' p.id %}">
+                {% csrf_token %}<input type="hidden" name="next" value="{{ request.get_full_path }}">
+                <button type="submit" class="vz-btn-cart"><i class="fa-solid fa-cart-plus"></i> Ajouter au panier</button>
+              </form>
+            </div>
+          </article>
+        </div>
+        {% empty %}
+        <div class="col-12"><div class="vz-empty-state"><div class="vz-empty-icon"><i class="fa-solid fa-box-open"></i></div><h3>Aucun produit trouvé</h3><p>Essayez une autre recherche ou revenez plus tard.</p></div></div>
+        {% endfor %}
+      {% else %}
+        {% for p in produits %}
+        <div class="col-6 col-lg-3">
+          <article class="vz-product-card">
+            <div class="vz-product-media">
+              {% if p.photo %}<img src="{{ p.photo.url }}" alt="{{ p.nom }}" loading="lazy">{% else %}<div class="vz-product-placeholder"><i class="fa-solid fa-bag-shopping"></i></div>{% endif %}
+              {% if not p.disponible %}<span class="vz-pill vz-pill-muted">Épuisé</span>{% endif %}
+            </div>
+            <div class="vz-product-body">
+              <p class="vz-product-shop"><i class="fa-solid fa-store"></i> {{ b.nom }}</p>
+              <h3 class="vz-product-name">{{ p.nom }}</h3>
+              <div class="vz-price-row"><span class="vz-price">{{ p.prix|floatformat:0 }} FCFA</span></div>
+              <p class="vz-product-desc">{{ p.description|default:"Découvrez ce produit."|truncatechars:60 }}</p>
+              {% if p.disponible %}
+              <form method="post" action="{% url 'panier_ajouter' p.id %}">
+                {% csrf_token %}
+                <input type="hidden" name="next" value="{{ request.get_full_path }}">
+                {% if p.liste_options %}
+                <select name="option" class="form-select form-select-sm mb-2">{% for o in p.liste_options %}<option value="{{ o }}">{{ o }}</option>{% endfor %}</select>
+                {% endif %}
+                <button type="submit" class="vz-btn-cart"><i class="fa-solid fa-cart-plus"></i> Ajouter au panier</button>
+              </form>
+              {% else %}
+              <span class="vz-btn-cart vz-btn-cart-disabled">Indisponible</span>
+              {% endif %}
+            </div>
+          </article>
+        </div>
+        {% empty %}
+        <div class="col-12"><div class="vz-empty-state"><div class="vz-empty-icon"><i class="fa-solid fa-box-open"></i></div><h3>Aucun produit trouvé</h3><p>Essayez une autre recherche ou revenez plus tard.</p></div></div>
+        {% endfor %}
+      {% endif %}
+    </div>
+  </div>
+</section>
+{% endblock %}

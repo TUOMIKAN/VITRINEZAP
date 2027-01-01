@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block title %}Mon panier | VITRINEZAP{% endblock %}
+{% block content %}
+<section class="vz-page">
+  <div class="container">
+    <div class="vz-page-head vz-page-head-row">
+      <div>
+        <p class="vz-kicker-red"><i class="fa-solid fa-cart-shopping"></i> VOS ACHATS</p>
+        <h1>Mon panier</h1>
+      </div>
+      <a class="vz-btn-outline-sm" href="{% url 'home' %}"><i class="fa-solid fa-arrow-left"></i> Continuer mes achats</a>
+    </div>
+
+    {% if lignes %}
+    <div class="row g-4">
+      <div class="col-lg-8">
+        <div class="vz-panel">
+          {% for l in lignes %}
+          <div class="vz-cart-row">
+            <a href="{{ l.url }}" class="vz-cart-img"><img src="{{ l.image }}" alt="{{ l.produit_nom }}"></a>
+            <div class="vz-cart-info">
+              <p class="vz-cart-shop">{{ l.boutique_nom }}</p>
+              <h3 class="vz-cart-name"><a href="{{ l.url }}">{{ l.produit_nom }}</a></h3>
+              {% if l.option %}<p class="vz-muted small mb-1">Option : {{ l.option }}</p>{% endif %}
+              <p class="vz-cart-price">{{ l.prix }} FCFA</p>
+            </div>
+            <div class="vz-cart-controls">
+              <form method="post" action="{% url 'panier_modifier' %}" class="vz-qty">
+                {% csrf_token %}
+                <input type="hidden" name="cle" value="{{ l.cle }}">
+                <button name="action" value="moins" class="vz-qty-btn" aria-label="Diminuer">−</button>
+                <span class="vz-qty-val">{{ l.quantite }}</span>
+                <button name="action" value="plus" class="vz-qty-btn" aria-label="Augmenter">+</button>
+              </form>
+              <div class="vz-cart-sub">{{ l.sous_total }} FCFA</div>
+              <form method="post" action="{% url 'panier_modifier' %}">
+                {% csrf_token %}
+                <input type="hidden" name="cle" value="{{ l.cle }}">
+                <button name="action" value="retirer" class="vz-cart-remove"><i class="fa-regular fa-trash-can"></i> Retirer</button>
+              </form>
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+      <div class="col-lg-4">
+        <div class="vz-panel vz-summary">
+          <h2>Récapitulatif</h2>
+          <div class="vz-summary-line"><span>Sous-total</span><b>{{ total }} FCFA</b></div>
+          <div class="vz-summary-line"><span>Livraison</span><span class="vz-muted">À confirmer</span></div>
+          <div class="vz-summary-total"><span>Total</span><b>{{ total }} FCFA</b></div>
+          <a href="{% url 'commander' %}" class="vz-btn-primary w-100 mt-3">Passer la commande <i class="fa-solid fa-arrow-right"></i></a>
+          <p class="vz-summary-note"><i class="fa-brands fa-whatsapp"></i> La commande est finalisée via WhatsApp avec le vendeur.</p>
+          <div class="vz-summary-trust">
+            <span><i class="fa-solid fa-shield-halved"></i> Paiement sécurisé</span>
+            <span><i class="fa-solid fa-truck"></i> Livraison en CI</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    {% else %}
+    <div class="vz-empty-state">
+      <div class="vz-empty-icon"><i class="fa-solid fa-cart-shopping"></i></div>
+      <h3>Votre panier est vide</h3>
+      <p>Parcourez les boutiques et ajoutez vos produits préférés.</p>
+      <a class="vz-btn-primary" href="{% url 'home' %}">Découvrir les boutiques</a>
+    </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+
+{% block title %}{{ titre }} | VITRINEZAP{% endblock %}
+
+{% block content %}
+<style>
+.auth-container {
+    max-width: 620px;
+    margin: 55px auto;
+}
+.auth-card {
+    background: #fff;
+    border-radius: 20px;
+    padding: 35px;
+    box-shadow: 0 10px 40px rgba(0,0,0,.08);
+    border: 1px solid #eee;
+}
+.auth-title {
+    font-family: 'Manrope', sans-serif;
+    font-weight: 800;
+}
+.auth-title span { color: #e50920; }
+.auth-card .form-control {
+    padding: 12px;
+    border-radius: 10px;
+}
+.auth-card label {
+    font-weight: 600;
+    margin-bottom: 7px;
+}
+.auth-card .btn-register {
+    background: #e50920;
+    color: white;
+    border: none;
+    padding: 13px;
+    border-radius: 10px;
+    font-weight: 700;
+}
+.auth-card .btn-register:hover { background: #bd0719; }
+.auth-card .field { margin-bottom: 18px; }
+</style>
+
+<div class="auth-container">
+    <div class="auth-card">
+        <div class="text-center mb-4">
+            <h2 class="auth-title">Rejoignez <span>VITRINEZAP</span></h2>
+            <p class="text-muted">{{ titre }}</p>
+        </div>
+
+        <form method="post">
+            {% csrf_token %}
+
+            {% if form.non_field_errors %}
+                <div class="alert alert-danger">
+                    {{ form.non_field_errors }}
+                </div>
+            {% endif %}
+
+            {% for field in form %}
+                <div class="field">
+                    <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                    {{ field }}
+
+                    {% if field.help_text %}
+                        <small class="text-muted">{{ field.help_text }}</small>
+                    {% endif %}
+
+                    {% for error in field.errors %}
+                        <div class="text-danger small">{{ error }}</div>
+                    {% endfor %}
+                </div>
+            {% endfor %}
+
+            <button type="submit" class="btn btn-register w-100">
+                Créer mon compte
+            </button>
+        </form>
+
+        <p class="text-center text-muted mt-4 mb-0">
+            En créant votre compte, vous acceptez les conditions d'utilisation de VITRINEZAP.
+        </p>
+    </div>
+</div>
+{% endblock %}

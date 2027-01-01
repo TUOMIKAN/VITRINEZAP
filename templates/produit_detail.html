@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% block title %}{{ p.nom }} | VITRINEZAP{% endblock %}
+{% block content %}
+<section class="vz-page">
+  <div class="container">
+    <a class="vz-back" href="{% url 'home' %}"><i class="fa-solid fa-arrow-left"></i> Retour</a>
+    <div class="row g-4 align-items-start mt-1">
+      <div class="col-lg-6">
+        <div class="vz-detail-media">
+          <img src="{{ p.image }}" alt="{{ p.nom }}">
+          {% if p.badge %}<span class="vz-pill {% if 'Promo' in p.badge %}vz-pill-promo{% elif 'Nouveau' in p.badge %}vz-pill-new{% else %}vz-pill-hot{% endif %}">{{ p.badge }}</span>{% endif %}
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <p class="vz-kicker-red"><i class="fa-solid fa-store"></i> {{ p.boutique }}</p>
+        <h1 class="vz-detail-title">{{ p.nom }}</h1>
+        <div class="vz-price-row vz-price-row-lg">
+          <span class="vz-price">{{ p.prix }} FCFA</span>
+          {% if p.ancien_prix %}<span class="vz-price-old">{{ p.ancien_prix }} FCFA</span>{% endif %}
+        </div>
+        <p class="vz-detail-desc">{{ p.description }}</p>
+        <div class="vz-detail-actions">
+          <form method="post" action="{% url 'panier_ajouter_mock' p.id %}" class="flex-grow-1">
+            {% csrf_token %}
+            <input type="hidden" name="next" value="{% url 'panier_voir' %}">
+            <button type="submit" class="vz-btn-primary w-100"><i class="fa-solid fa-cart-plus"></i> Ajouter au panier</button>
+          </form>
+          <form method="post" action="{% url 'favoris_toggle' %}">
+            {% csrf_token %}
+            <input type="hidden" name="pid" value="{{ p.id }}">
+            <input type="hidden" name="next" value="{{ request.get_full_path }}">
+            <button type="submit" class="vz-btn-outline-icon {% if p.id in favoris_ids %}is-active{% endif %}" aria-label="Favori">
+              <i class="{% if p.id in favoris_ids %}fa-solid{% else %}fa-regular{% endif %} fa-heart"></i>
+            </button>
+          </form>
+        </div>
+        <div class="vz-detail-perks">
+          <div><i class="fa-solid fa-shield-halved"></i> Paiement sécurisé</div>
+          <div><i class="fa-brands fa-whatsapp"></i> Commande via WhatsApp</div>
+          <div><i class="fa-solid fa-truck"></i> Livraison en Côte d'Ivoire</div>
+        </div>
+        {% if boutique %}
+        <a class="vz-seller-link" href="{% url 'boutique_mock' boutique.slug %}">
+          <div class="vz-seller-link-icon"><i class="fa-solid fa-store"></i></div>
+          <div><b>{{ boutique.nom }}</b><small>Voir la boutique</small></div>
+          <i class="fa-solid fa-chevron-right ms-auto"></i>
+        </a>
+        {% endif %}
+      </div>
+    </div>
+
+    {% if similaires %}
+    <div class="vz-section-head mt-5">
+      <div class="vz-section-title">
+        <span class="vz-title-icon"><i class="fa-solid fa-sparkles"></i></span>
+        <div><h2>Produits similaires</h2></div>
+      </div>
+    </div>
+    <div class="row g-3 g-lg-4">
+      {% for s in similaires %}
+      <div class="col-6 col-lg-3">
+        <article class="vz-product-card">
+          <div class="vz-product-media">
+            <a href="{% url 'produit_detail_mock' s.id %}"><img src="{{ s.image }}" alt="{{ s.nom }}" loading="lazy"></a>
+            {% if s.badge %}<span class="vz-pill {% if 'Promo' in s.badge %}vz-pill-promo{% elif 'Nouveau' in s.badge %}vz-pill-new{% else %}vz-pill-hot{% endif %}">{{ s.badge }}</span>{% endif %}
+          </div>
+          <div class="vz-product-body">
+            <p class="vz-product-shop"><i class="fa-solid fa-store"></i> {{ s.boutique }}</p>
+            <h3 class="vz-product-name"><a href="{% url 'produit_detail_mock' s.id %}">{{ s.nom }}</a></h3>
+            <div class="vz-price-row"><span class="vz-price">{{ s.prix }} FCFA</span>{% if s.ancien_prix %}<span class="vz-price-old">{{ s.ancien_prix }} FCFA</span>{% endif %}</div>
+          </div>
+        </article>
+      </div>
+      {% endfor %}
+    </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

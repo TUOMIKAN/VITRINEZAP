@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block title %}Mes favoris | VITRINEZAP{% endblock %}
+{% block content %}
+<section class="vz-page">
+  <div class="container">
+    <div class="vz-page-head">
+      <div>
+        <p class="vz-kicker-red"><i class="fa-solid fa-heart"></i> MES FAVORIS</p>
+        <h1>Vos produits favoris</h1>
+        <p class="vz-muted">Retrouvez ici les produits que vous avez enregistrés.</p>
+      </div>
+    </div>
+    <div class="row g-3 g-lg-4">
+      {% for p in produits %}
+      <div class="col-6 col-lg-3">
+        <article class="vz-product-card">
+          <div class="vz-product-media">
+            <a href="{{ p.url }}"><img src="{{ p.image }}" alt="{{ p.nom }}" loading="lazy"></a>
+            {% if p.badge %}<span class="vz-pill vz-pill-hot">{{ p.badge }}</span>{% endif %}
+            <form method="post" action="{% url 'favoris_toggle' %}" class="vz-fav-form">
+              {% csrf_token %}
+              <input type="hidden" name="pid" value="{{ p.id }}">
+              <input type="hidden" name="next" value="{% url 'favoris' %}">
+              <button type="submit" class="vz-fav-btn is-active" aria-label="Retirer des favoris"><i class="fa-solid fa-heart"></i></button>
+            </form>
+          </div>
+          <div class="vz-product-body">
+            <p class="vz-product-shop"><i class="fa-solid fa-store"></i> {{ p.boutique }}</p>
+            <h3 class="vz-product-name"><a href="{{ p.url }}">{{ p.nom }}</a></h3>
+            <div class="vz-price-row">
+              <span class="vz-price">{{ p.prix }} FCFA</span>
+              {% if p.ancien_prix %}<span class="vz-price-old">{{ p.ancien_prix }} FCFA</span>{% endif %}
+            </div>
+            {% if p.is_real %}
+              <form method="post" action="/panier/ajouter/{{ p.id|cut:'db-' }}/">{% csrf_token %}
+                <input type="hidden" name="next" value="{% url 'favoris' %}">
+                <button type="submit" class="vz-btn-cart"><i class="fa-solid fa-cart-plus"></i> Ajouter au panier</button>
+              </form>
+            {% else %}
+              <form method="post" action="{% url 'panier_ajouter_mock' p.id %}">{% csrf_token %}
+                <input type="hidden" name="next" value="{% url 'favoris' %}">
+                <button type="submit" class="vz-btn-cart"><i class="fa-solid fa-cart-plus"></i> Ajouter au panier</button>
+              </form>
+            {% endif %}
+          </div>
+        </article>
+      </div>
+      {% empty %}
+      <div class="col-12">
+        <div class="vz-empty-state">
+          <div class="vz-empty-icon"><i class="fa-regular fa-heart"></i></div>
+          <h3>Aucun favori pour l'instant</h3>
+          <p>Enregistrez les produits que vous aimez pour les retrouver facilement.</p>
+          <a class="vz-btn-primary" href="{% url 'home' %}">Découvrir les produits</a>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

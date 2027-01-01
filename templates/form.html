@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}{{ titre }} | VITRINEZAP{% endblock %}
+{% block content %}
+<div class="form-panel">
+  <a class="back-link" href="{% url 'vendeur' %}">← Retour à l'espace vendeur</a>
+  <span class="section-kicker">CATALOGUE VITRINEZAP</span>
+  <h1>{{ titre }}</h1>
+  <p class="form-intro">Renseignez les informations ci-dessous pour mettre à jour votre catalogue.</p>
+  <form method="post" enctype="multipart/form-data" class="vz-form">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <div class="d-flex flex-column flex-sm-row gap-2 mt-4"><button class="btn btn-red">Enregistrer</button><a class="btn btn-outline-red" href="{% url 'vendeur' %}">Annuler</a></div>
+  </form>
+</div>
+{% endblock %}

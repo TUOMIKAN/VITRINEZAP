@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}{{ titre }} | VITRINEZAP{% endblock %}
+{% block content %}
+<style>
+.auth-container { max-width: 520px; margin: 55px auto; }
+.auth-card { background:#fff; border-radius:20px; padding:35px; box-shadow:0 10px 40px rgba(0,0,0,.08); border:1px solid #eee; }
+.auth-title { font-family:'Manrope',sans-serif; font-weight:800; }
+.auth-card label { display:block; font-weight:600; margin-bottom:7px; }
+.auth-card input { display:block; width:100%; padding:12px; border:1px solid #ddd; border-radius:10px; }
+.auth-card input:focus { outline:none; border-color:#e50920; box-shadow:0 0 0 .2rem rgba(229,9,32,.15); }
+.auth-card .field { margin-bottom:18px; }
+.auth-card .help { color:#6c757d; font-size:.85rem; }
+.auth-card .help ul { padding-left:1.1rem; margin:6px 0 0; }
+.btn-register { background:#e50920; color:#fff; border:none; padding:13px; border-radius:10px; font-weight:700; }
+.btn-register:hover { background:#bd0719; color:#fff; }
+</style>
+
+<div class="auth-container">
+  <div class="auth-card">
+    <div class="text-center mb-4">
+      <h2 class="auth-title">{{ titre }}</h2>
+      {% if intro %}<p class="text-muted">{{ intro }}</p>{% endif %}
+    </div>
+
+    {% if validlink is False %}
+      <div class="text-center">
+        <div style="font-size:55px;">⚠️</div>
+        <p class="text-muted mt-3">Ce lien est invalide ou a déjà été utilisé.</p>
+        <a href="{% url 'password_reset' %}" class="btn btn-register px-4">Demander un nouveau lien</a>
+      </div>
+    {% else %}
+      <form method="post">
+        {% csrf_token %}
+        {% if form.non_field_errors %}
+          <div class="alert alert-danger">{{ form.non_field_errors }}</div>
+        {% endif %}
+        {% for field in form %}
+          <div class="field">
+            <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+            {{ field }}
+            {% if field.help_text %}<div class="help">{{ field.help_text|safe }}</div>{% endif %}
+            {% for error in field.errors %}<div class="text-danger small">{{ error }}</div>{% endfor %}
+          </div>
+        {% endfor %}
+        <button type="submit" class="btn btn-register w-100">{{ bouton|default:"Valider" }}</button>
+      </form>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

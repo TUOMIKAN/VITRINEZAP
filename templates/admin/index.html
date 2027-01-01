@@ -1,0 +1,244 @@
+{% extends "admin/base_site.html" %}
+{% load static %}
+
+{% block content %}
+
+<style>
+    .vz-dashboard {
+        padding: 20px;
+        color: #222;
+    }
+
+    .vz-welcome {
+        background: linear-gradient(120deg, #171717, #3a080b);
+        color: white;
+        padding: 30px;
+        border-radius: 14px;
+        margin-bottom: 25px;
+        border-left: 6px solid #e50914;
+    }
+
+    .vz-welcome h1 {
+        color: white;
+        font-size: 28px;
+        font-weight: 800;
+        margin: 0 0 10px;
+    }
+
+    .vz-welcome p {
+        color: #ddd;
+        margin: 0;
+    }
+
+    .vz-stats {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 18px;
+        margin-bottom: 30px;
+    }
+
+    .vz-card {
+        background: white;
+        padding: 22px;
+        border-radius: 12px;
+        border: 1px solid #eee;
+        border-bottom: 4px solid #e50914;
+        box-shadow: 0 4px 15px rgba(0,0,0,.05);
+    }
+
+    .vz-card span {
+        color: #777;
+        font-size: 14px;
+    }
+
+    .vz-card h2 {
+        font-size: 32px;
+        color: #171717;
+        margin: 12px 0;
+        font-weight: 800;
+    }
+
+    .vz-card a {
+        color: #e50914;
+        font-weight: bold;
+        text-decoration: none;
+    }
+
+    .vz-section {
+        background: white;
+        padding: 22px;
+        border-radius: 12px;
+        margin-bottom: 25px;
+        border: 1px solid #eee;
+    }
+
+    .vz-section h2 {
+        font-size: 20px;
+        color: #171717;
+        border-bottom: 2px solid #e50914;
+        padding-bottom: 12px;
+    }
+
+    .vz-table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    .vz-table th,
+    .vz-table td {
+        padding: 13px;
+        text-align: left;
+        border-bottom: 1px solid #eee;
+    }
+
+    .vz-table th {
+        color: #e50914;
+        background: #fff5f5;
+    }
+
+    .vz-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-bottom: 25px;
+    }
+
+    .vz-button {
+        display: inline-block;
+        background: #e50914;
+        color: white !important;
+        padding: 13px 20px;
+        border-radius: 8px;
+        text-decoration: none !important;
+        font-weight: bold;
+    }
+
+    .vz-button:hover {
+        background: #b80710;
+    }
+
+    @media(max-width: 900px) {
+        .vz-stats {
+            grid-template-columns: repeat(2, 1fr);
+        }
+    }
+
+    @media(max-width: 550px) {
+        .vz-stats {
+            grid-template-columns: 1fr;
+        }
+
+        .vz-welcome h1 {
+            font-size: 22px;
+        }
+
+        .vz-section {
+            overflow-x: auto;
+        }
+    }
+</style>
+
+<div class="vz-dashboard">
+
+    <div class="vz-welcome">
+        <h1>Bienvenue sur VITRINEZAP !</h1>
+        <p>Gérez vos boutiques, vos produits et votre activité depuis un seul endroit.</p>
+    </div>
+
+    <div class="vz-stats">
+
+        <div class="vz-card">
+            <span>🏪 Boutiques</span>
+            <h2>{{ vz_total_boutiques|default:0 }}</h2>
+            <a href="{% url 'admin:core_boutique_changelist' %}">Voir les boutiques →</a>
+        </div>
+
+        <div class="vz-card">
+            <span>📦 Produits</span>
+            <h2>{{ vz_total_produits|default:0 }}</h2>
+            <a href="{% url 'admin:core_produit_changelist' %}">Voir les produits →</a>
+        </div>
+
+        <div class="vz-card">
+            <span>📂 Catégories</span>
+            <h2>{{ vz_total_categories|default:0 }}</h2>
+            <a href="{% url 'admin:core_categorie_changelist' %}">Voir les catégories →</a>
+        </div>
+
+        <div class="vz-card">
+            <span>👥 Utilisateurs</span>
+            <h2>{{ vz_total_utilisateurs|default:0 }}</h2>
+            <a href="{% url 'admin:auth_user_changelist' %}">Voir les utilisateurs →</a>
+        </div>
+
+    </div>
+
+    <div class="vz-actions">
+        <a class="vz-button" href="{% url 'admin:core_boutique_add' %}">+ Ajouter une boutique</a>
+        <a class="vz-button" href="{% url 'admin:core_produit_add' %}">+ Ajouter un produit</a>
+        <a class="vz-button" href="{% url 'admin:core_categorie_add' %}">+ Ajouter une catégorie</a>
+    </div>
+
+    <div class="vz-section">
+        <h2>🛍️ Dernières boutiques ajoutées</h2>
+
+        <table class="vz-table">
+            <thead>
+                <tr>
+                    <th>Nom de la boutique</th>
+                    <th>WhatsApp</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for boutique in vz_boutiques_recentes %}
+                <tr>
+                    <td>{{ boutique.nom }}</td>
+                    <td>{{ boutique.whatsapp }}</td>
+                    <td>
+                        <a href="{% url 'admin:core_boutique_change' boutique.pk %}">Modifier</a>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="3">Aucune boutique enregistrée pour le moment.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <div class="vz-section">
+        <h2>📦 Derniers produits ajoutés</h2>
+
+        <table class="vz-table">
+            <thead>
+                <tr>
+                    <th>Produit</th>
+                    <th>Boutique</th>
+                    <th>Prix</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for produit in vz_produits_recents %}
+                <tr>
+                    <td>{{ produit.nom }}</td>
+                    <td>{{ produit.boutique.nom }}</td>
+                    <td>{{ produit.prix }}</td>
+                    <td>
+                        <a href="{% url 'admin:core_produit_change' produit.pk %}">Modifier</a>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="4">Aucun produit enregistré pour le moment.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+</div>
+
+{% endblock %}

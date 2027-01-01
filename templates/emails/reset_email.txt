@@ -1,0 +1,15 @@
+{% autoescape off %}
+Bonjour {{ user.first_name|default:user.get_username }},
+
+Vous avez demandé la réinitialisation de votre mot de passe VITRINEZAP.
+
+Cliquez sur ce lien pour en choisir un nouveau :
+
+{{ protocol }}://{{ domain }}{% url 'password_reset_confirm' uidb64=uid token=token %}
+
+Votre nom d'utilisateur : {{ user.get_username }}
+
+Si vous n'êtes pas à l'origine de cette demande, ignorez ce message.
+
+L'équipe VITRINEZAP
+{% endautoescape %}
